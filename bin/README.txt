@@ -1,0 +1,1 @@
+Thư mục chờ đặt tệp thực thi `zeroclaw.exe` (sidecar AI cục bộ) khi tích hợp và đóng gói bộ cài.

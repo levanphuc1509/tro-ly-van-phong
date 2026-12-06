@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trợ Lý Văn Phòng</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Trợ Lý Văn Phòng</div>
+    <div class="spacer"></div>
+    <button id="btn-settings" class="btn">⚙ Cài đặt nhanh</button>
+  </header>
+
+  <main class="layout">
+    <!-- CỘT TRÁI: Explorer & Nguồn AI -->
+    <aside class="pane left">
+      <div class="pane-head">
+        <span>THƯ MỤC LÀM VIỆC</span>
+        <span class="tools">
+          <button id="btn-new-file" title="Tạo file mới">＋ File</button>
+          <button id="btn-new-dir" title="Tạo thư mục mới">＋ Thư mục</button>
+          <button id="btn-refresh" title="Làm mới">↻</button>
+        </span>
+      </div>
+      <div id="ws-path" class="ws-path"></div>
+      <div id="tree" class="tree"></div>
+      <div class="pane-foot"><b id="src-count">0</b> file được chọn làm nguồn cho AI</div>
+    </aside>
+
+    <!-- VÙNG GIỮA: Tab workspace -->
+    <section class="pane center">
+      <div id="tabs" class="tabs"></div>
+      <div id="tab-body" class="tab-body"></div>
+    </section>
+
+    <!-- CỘT PHẢI: AI Notebook -->
+    <aside class="pane right">
+      <div class="pane-head"><span>TRỢ LÝ AI</span></div>
+      <div class="sec">
+        <div class="sec-title">Nguồn đang chọn</div>
+        <ul id="source-list" class="source-list"></ul>
+      </div>
+      <div class="sec">
+        <div class="sec-title">Thao tác nhanh</div>
+        <div class="actions">
+          <button class="btn" data-action="summarize">Tóm tắt</button>
+          <button class="btn" data-action="compare">Đối chiếu</button>
+          <button class="btn" data-action="find_clause">Tìm điều khoản</button>
+          <button class="btn" data-action="suggest_edit">Gợi ý sửa nháp</button>
+        </div>
+      </div>
+      <div class="sec ask">
+        <textarea id="question" rows="3" placeholder="Hỏi về các nguồn đã chọn… (với “Tìm điều khoản”, nhập nội dung cần tìm)"></textarea>
+        <button id="btn-ask" class="btn primary">Gửi câu hỏi</button>
+      </div>
+      <div id="answer" class="answer"></div>
+    </aside>
+  </main>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" hidden></div>
+  <script src="main.js"></script>
+</body>
+</html>
