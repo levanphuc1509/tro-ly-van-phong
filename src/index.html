@@ -8,52 +8,63 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">Trợ Lý Văn Phòng</div>
+    <div class="brand">📋 Trợ Lý Văn Phòng</div>
+    <div class="top-tools">
+      <button id="btn-triage" class="btn accent-outline">📥 Dọn &amp; Phân loại file mới</button>
+      <button id="btn-converter" class="btn accent-outline">🔄 Đổi Ảnh / PDF ↔ Word, Excel</button>
+    </div>
     <div class="spacer"></div>
-    <button id="btn-settings" class="btn">⚙ Cài đặt nhanh</button>
+    <span id="ai-badge" class="status-pill">Đang tải…</span>
+    <button id="btn-settings" class="btn">⚙ Cài đặt &amp; Gemini</button>
   </header>
 
   <main class="layout">
-    <!-- CỘT TRÁI: Explorer & Nguồn AI -->
+    <!-- CỘT TRÁI: Tìm file toàn máy & Cây thư mục đa vùng -->
     <aside class="pane left">
       <div class="pane-head">
-        <span>THƯ MỤC LÀM VIỆC</span>
+        <span>TÀI LIỆU TRONG MÁY</span>
         <span class="tools">
-          <button id="btn-new-file" title="Tạo file mới">＋ File</button>
-          <button id="btn-new-dir" title="Tạo thư mục mới">＋ Thư mục</button>
-          <button id="btn-refresh" title="Làm mới">↻</button>
+          <button id="btn-new-file" title="Tạo ghi chú mới">＋ Ghi chú</button>
+          <button id="btn-new-dir" title="Tạo thư mục con">＋ Thư mục</button>
+          <button id="btn-refresh" title="Làm mới danh sách">↻</button>
         </span>
       </div>
-      <div id="ws-path" class="ws-path"></div>
+      <div class="search-box">
+        <input id="global-search" type="search" placeholder="🔍 Tìm nhanh tên file (có dấu / không dấu)…" />
+      </div>
+      <div id="search-results" class="search-results" hidden></div>
       <div id="tree" class="tree"></div>
-      <div class="pane-foot"><b id="src-count">0</b> file được chọn làm nguồn cho AI</div>
+      <div class="pane-foot">Đã chọn <b id="src-count">0</b> tài liệu để hỏi AI</div>
     </aside>
 
-    <!-- VÙNG GIỮA: Tab workspace -->
+    <!-- VÙNG GIỮA: Bàn làm việc (Xem file / Phân loại duyệt Mật / Đối chiếu Chuyển đổi) -->
     <section class="pane center">
       <div id="tabs" class="tabs"></div>
       <div id="tab-body" class="tab-body"></div>
     </section>
 
-    <!-- CỘT PHẢI: AI Notebook -->
+    <!-- CỘT PHẢI: Hỏi đáp AI chống bịa đặt & Tra cứu Web Nhà nước -->
     <aside class="pane right">
-      <div class="pane-head"><span>TRỢ LÝ AI</span></div>
+      <div class="pane-head"><span>TRỢ LÝ HỎI ĐÁP &amp; SOẠN THẢO</span></div>
       <div class="sec">
-        <div class="sec-title">Nguồn đang chọn</div>
+        <div class="sec-title">Tài liệu đang dùng để tra cứu</div>
         <ul id="source-list" class="source-list"></ul>
       </div>
       <div class="sec">
-        <div class="sec-title">Thao tác nhanh</div>
+        <div class="sec-title">Việc thường dùng</div>
         <div class="actions">
-          <button class="btn" data-action="summarize">Tóm tắt</button>
-          <button class="btn" data-action="compare">Đối chiếu</button>
-          <button class="btn" data-action="find_clause">Tìm điều khoản</button>
-          <button class="btn" data-action="suggest_edit">Gợi ý sửa nháp</button>
+          <button class="btn" data-action="summarize">📝 Tóm tắt ý chính</button>
+          <button class="btn" data-action="compare">⚖ Đối chiếu văn bản</button>
+          <button class="btn" data-action="find_clause">🔎 Tìm điều khoản / số liệu</button>
+          <button class="btn" data-action="suggest_edit">✏ Góp ý bản dự thảo</button>
         </div>
       </div>
       <div class="sec ask">
-        <textarea id="question" rows="3" placeholder="Hỏi về các nguồn đã chọn… (với “Tìm điều khoản”, nhập nội dung cần tìm)"></textarea>
-        <button id="btn-ask" class="btn primary">Gửi câu hỏi</button>
+        <textarea id="question" rows="3" placeholder="Nhập câu hỏi cần tra trong tài liệu… (AI chỉ nói theo tài liệu, không tự bịa)"></textarea>
+        <div class="ask-row">
+          <button id="btn-ask" class="btn primary">Hỏi theo tài liệu đã chọn</button>
+          <button id="btn-gov-direct" class="btn" title="Tra trực tiếp trên chinhphu.vn, vbpl.vn, dichvucong.gov.vn">🏛 Tra Web Nhà nước</button>
+        </div>
       </div>
       <div id="answer" class="answer"></div>
     </aside>

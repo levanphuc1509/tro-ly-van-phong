@@ -4142,7 +4142,9 @@ dependencies = [
 name = "tro-ly-van-phong"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "calamine",
+ "cfb",
  "chrono",
  "dirs 5.0.1",
  "dunce",
@@ -4156,6 +4158,7 @@ dependencies = [
  "tauri-build",
  "tauri-plugin-dialog",
  "thiserror 1.0.69",
+ "windows",
  "zip",
 ]
 

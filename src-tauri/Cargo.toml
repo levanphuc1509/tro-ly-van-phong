@@ -23,9 +23,29 @@ open = "5"                       # mở file bằng ứng dụng mặc định (
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
 zip = { version = "=2.4.2", default-features = false, features = ["deflate"] } # ghim <=2.4.2 để tương thích với calamine 0.26
 quick-xml = "0.36"               # đọc XML trong docx/pptx
-calamine = "0.26"                # đọc xlsx
+calamine = "0.26"                # đọc xlsx + xls (Excel 97-2003)
+cfb = "0.14"                     # đọc trực tiếp file Word .doc cũ (Office 97-2003) có sẵn trong Cargo.lock
 pdf-extract = "0.7"              # đọc pdf (văn bản)
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+base64 = "0.22"                  # mã hoá ảnh đã nén gửi lên Gemini Vision (có sẵn trong Cargo.lock)
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Imaging",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_Variant",
+] }
+
+# Tối ưu tốc độ cả khi chạy thử `npm run dev` mà không cần chờ biên dịch quá lâu
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
 
 [profile.release]
 opt-level = "s"
